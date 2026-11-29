@@ -119,6 +119,7 @@ export type RwPersonInput = {
   coach_id?: string | null;
   start_date?: string | null;
   bio?: string;
+  community_visible?: boolean;
 };
 
 /** Staff: create or update a learner or coach. */

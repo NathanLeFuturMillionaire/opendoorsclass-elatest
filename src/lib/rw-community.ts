@@ -33,12 +33,13 @@ export type CommunityReader = {
 export function publicDisplayName(full: string): string {
   const parts = full.trim().split(/\s+/).filter(Boolean);
   if (!parts.length) return "Lecteur";
-  if (parts.length === 1) return parts[0]!;
-  return `${parts[0]} ${parts[parts.length - 1]!.charAt(0).toUpperCase()}.`;
+  if (parts.length === 1) return parts[0] ?? "Lecteur";
+  return `${parts[0]} ${parts.at(-1)?.charAt(0).toUpperCase() ?? ""}.`;
 }
 
 function weekKey(iso: string): string {
-  const d = new Date(iso);
+  const d = new Date(new Date(iso).getTime() + 60 * 60 * 1000);
+  if (!Number.isFinite(d.getTime())) return "";
   const day = (d.getUTCDay() + 6) % 7;
   d.setUTCDate(d.getUTCDate() - day);
   return d.toISOString().slice(0, 10);
@@ -50,12 +51,19 @@ function weekKey(iso: string): string {
  */
 export function rankCommunity(learners: CommunityLearner[], subs: CommunitySubmission[], totalLessons: number): CommunityReader[] {
   const byLearner = new Map<string, { lessons: Set<string>; scores: number[]; weeks: Set<string>; last: string }>();
+  const approved = new Map<string, CommunitySubmission>();
   for (const s of subs) {
+    if (s.status !== "validated") continue;
+    const key = `${s.learner_id}:${s.lesson_id}`;
+    const previous = approved.get(key);
+    if (!previous || (s.reviewed_at ?? "") > (previous.reviewed_at ?? "")) approved.set(key, s);
+  }
+  for (const s of approved.values()) {
     if (s.status !== "validated") continue;
     const e = byLearner.get(s.learner_id) ?? { lessons: new Set(), scores: [], weeks: new Set(), last: "" };
     e.lessons.add(s.lesson_id);
     if (typeof s.score === "number") e.scores.push(s.score);
-    if (s.reviewed_at) { e.weeks.add(weekKey(s.reviewed_at)); if (s.reviewed_at > e.last) e.last = s.reviewed_at; }
+    if (s.reviewed_at) { const week = weekKey(s.reviewed_at); if (week) e.weeks.add(week); if (s.reviewed_at > e.last) e.last = s.reviewed_at; }
     byLearner.set(s.learner_id, e);
   }
   const rows = learners

@@ -16,7 +16,7 @@ import { RW_LEVELS, type RwLevel } from "@/lib/reading-workshop";
 
 export type RwPerson = {
   id: string; full_name: string; email: string | null; photo_path: string | null; photo_url: string | null;
-  is_active: boolean; level?: RwLevel; coach_id?: string | null; start_date?: string | null; bio?: string | null;
+  community_visible?: boolean; is_active: boolean; level?: RwLevel; coach_id?: string | null; start_date?: string | null; bio?: string | null;
 };
 
 export function RwPersonDialog({ open, onOpenChange, kind, person, coaches, onSaved }: {
@@ -24,7 +24,7 @@ export function RwPersonDialog({ open, onOpenChange, kind, person, coaches, onSa
   coaches: { id: string; full_name: string }[]; onSaved: () => void;
 }) {
   const save = useServerFn(saveRwPerson);
-  const [f, setF] = useState({ full_name: "", email: "", level: "A1" as RwLevel, coach_id: "none", start_date: "", bio: "", is_active: true });
+  const [f, setF] = useState({ full_name: "", email: "", level: "A1" as RwLevel, coach_id: "none", start_date: "", bio: "", is_active: true, community_visible: false });
   const [photoPath, setPhotoPath] = useState<string | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -34,7 +34,7 @@ export function RwPersonDialog({ open, onOpenChange, kind, person, coaches, onSa
     if (!open) return;
     setF({
       full_name: person?.full_name ?? "", email: person?.email ?? "", level: person?.level ?? "A1",
-      coach_id: person?.coach_id ?? "none", start_date: person?.start_date ?? "", bio: person?.bio ?? "", is_active: person?.is_active ?? true,
+      coach_id: person?.coach_id ?? "none", start_date: person?.start_date ?? "", bio: person?.bio ?? "", is_active: person?.is_active ?? true, community_visible: person?.community_visible ?? false,
     });
     setPhotoPath(person?.photo_path ?? null);
     setPreview(person?.photo_url ?? null);
@@ -77,6 +77,7 @@ export function RwPersonDialog({ open, onOpenChange, kind, person, coaches, onSa
       await save({ data: {
         kind, id: person?.id, full_name: f.full_name, email: f.email, photo_path: photoPath, is_active: f.is_active,
         level: f.level, coach_id: f.coach_id === "none" ? null : f.coach_id, start_date: f.start_date || null, bio: f.bio,
+        ...(kind === "learner" ? { community_visible: f.community_visible } : {}),
       } });
       toast.success(person ? "Modifications enregistrées." : kind === "learner" ? "Apprenant créé." : "Coach créé.");
       onSaved();
@@ -140,6 +141,15 @@ export function RwPersonDialog({ open, onOpenChange, kind, person, coaches, onSa
             <Label htmlFor="rw-active">Accès actif</Label>
             <Switch id="rw-active" checked={f.is_active} onCheckedChange={(v) => setF({ ...f, is_active: v })} />
           </div>
+          {kind === "learner" && (
+            <div className="flex items-start justify-between gap-4 rounded-xl border border-border p-4">
+              <div className="min-w-0">
+                <Label htmlFor="rw-community">Profil public dans la communauté</Label>
+                <p className="mt-2 text-xs text-muted-foreground">En activant, je confirme l’accord du lecteur pour publier sa photo, son prénom et une initiale, son niveau et ses statistiques de lecture sur l’accueil.</p>
+              </div>
+              <Switch id="rw-community" checked={f.community_visible} onCheckedChange={(v) => setF({ ...f, community_visible: v })} />
+            </div>
+          )}
           <Button type="submit" className="w-full" disabled={busy || uploading}>
             {busy && <Loader2 className="mr-2 size-4 animate-spin" />} Enregistrer
           </Button>

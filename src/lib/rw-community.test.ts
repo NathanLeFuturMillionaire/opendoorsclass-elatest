@@ -27,7 +27,16 @@ describe("Reading community ranking", () => {
     expect(rankCommunity([L("a", { community_visible: false }), L("b", { is_active: false })], [...subs("a", 5), ...subs("b", 5)], 120)).toEqual([]);
   });
   it("computes progress from validated readings over all lessons", () => {
-    expect(rankCommunity([L("a")], subs("a", 12), 120)[0]!.progress).toBe(10);
+    expect(rankCommunity([L("a")], subs("a", 12), 120)[0]?.progress).toBe(10);
+  });
+  it("averages the latest validated attempt once per lesson", () => {
+    const original = subs("a", 4);
+    const retry = { ...original[0], learner_id: "a", lesson_id: "a-0", status: "validated", score: 20, reviewed_at: "2026-11-15T10:00:00Z" };
+    expect(rankCommunity([L("a")], [...original, retry], 120)[0]?.average).toBe(17);
+  });
+  it("uses Libreville Monday boundaries for active weeks", () => {
+    const attempts = subs("a", 4).map((s, i) => ({ ...s, reviewed_at: i === 0 ? "2026-11-08T23:30:00Z" : "2026-11-09T08:00:00Z" }));
+    expect(rankCommunity([L("a")], attempts, 120)[0]?.active_weeks).toBe(1);
   });
   it("shows only first name and initial", () => {
     expect(publicDisplayName("Marie Claire Nzé")).toBe("Marie N.");
