@@ -86,3 +86,9 @@
 - [x] Moderniser les avis et afficher les photos disponibles sans ouvrir les dossiers privés
 - [x] Afficher trois avis sur ordinateur et faire défiler les suivants, avec adaptation aux petits écrans
 - [x] Vérifier les deux avis réels et leurs photos à 1280 et 390 px; vérifier trois cartes visibles et le défilement avec cinq cartes temporaires uniquement dans le navigateur, sans modifier les avis enregistrés
+
+## Communauté de lecteurs (globe sur l'accueil)
+- [x] Globe animé, portraits reliés, fiches, cartes, mobile et réduction des mouvements
+- [x] Classement : au moins 4 lectures validées, 7 au maximum, départage déterministe, prénom et initiale
+- [x] Réglage admin « Profil public dans la communauté » (privé par défaut)
+- [ ] Appliquer `db/pending/rw-community-public-opt-in.sql` puis vérifier avec les vraies données. Blocker: Lovable Cloud en pause, crédits Cloud épuisés
