@@ -2,7 +2,7 @@
 ## OpenDoorsClass Partner Network
 - [x] Phase 1 : architecture, formulaires partenaires, catégories, statuts, vérification manuelle, médias privés et journal administratif
 - [ ] Validation de la première fiche partenaire, logo, modification et archivage. Blocage : attente des informations d’un partenaire réel, aucun établissement fictif autorisé.
-- [ ] Phase 2 : annuaire public, profils, accueil, recherche et carte. Étape suivante du programme, non livrée dans cette première phase.
+- [ ] Phase 2 en cours : annuaire public, profils, accueil, recherche géographique et carte, sans partenaires fictifs.
 - [ ] Phase 3 : événements réels, déduplication, statistiques et graphiques. Dépend de la présence publique de phase 2.
 - [ ] Phase 4 : candidatures, demandes consenties, prospects, attribution et conversions documentées. Dépend des fiches publiques.
 - [ ] Phase 5 : commissions facultatives, paiements confirmés et rapports PDF/CSV. Dépend des conversions documentées.
