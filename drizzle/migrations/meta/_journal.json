@@ -302,6 +302,13 @@
       "when": 1796137813124,
       "tag": "0042_partner_events",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1796138304932,
+      "tag": "0043_partner_enrollment_public_fields",
+      "breakpoints": true
     }
   ]
 }

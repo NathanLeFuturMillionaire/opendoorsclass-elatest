@@ -73,6 +73,11 @@ export const partnerDetailsSchema = z
     services: text(2000),
     hours: text(1000),
     complementary_terms: text(3000),
+    required_documents: text(2000).optional(),
+    enrollment_steps: text(2000).optional(),
+    monthly_fee: text(120).optional(),
+    registration_fee: text(120).optional(),
+    fees_note: text(1000).optional(),
   })
   .refine(
     (v) => (v.latitude === null) === (v.longitude === null),
@@ -217,6 +222,11 @@ export function emptyPartner(id: string): PartnerInput {
       services: "",
       hours: "",
       complementary_terms: "",
+      required_documents: "",
+      enrollment_steps: "",
+      monthly_fee: "",
+      registration_fee: "",
+      fees_note: "",
     },
     internal_notes: "",
     joined_on: null,

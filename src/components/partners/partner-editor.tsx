@@ -438,6 +438,37 @@ export function PartnerEditor({
                   />
                 </div>
               ))}
+              <div className="space-y-4 rounded-xl border border-border bg-muted/30 p-4">
+                <div>
+                  <h3 className="font-semibold">Inscription et tarifs</h3>
+                  <p className="text-xs text-muted-foreground">Affiché sur la fiche publique du partenaire. Laissez vide ce que l’établissement n’a pas communiqué.</p>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {(
+                    [
+                      ["Mensualité", "monthly_fee", "Ex. 25 000 FCFA par mois"],
+                      ["Frais d’inscription", "registration_fee", "Ex. 10 000 FCFA"],
+                    ] as const
+                  ).map(([label, k, ph]) => (
+                    <div key={k} className="space-y-1.5">
+                      <Label htmlFor={`pn-${k}`}>{label}</Label>
+                      <Input id={`pn-${k}`} placeholder={ph} maxLength={120} value={f.details[k] ?? ""} onChange={(e) => detail(k, e.target.value)} />
+                    </div>
+                  ))}
+                </div>
+                {(
+                  [
+                    ["Autres précisions sur les tarifs", "fees_note", "Réductions, paiement trimestriel, matériel inclus...", 2],
+                    ["Pièces à fournir (une par ligne)", "required_documents", "Copie de la pièce d’identité\nDeux photos d’identité", 4],
+                    ["Modalités d’inscription (une étape par ligne)", "enrollment_steps", "Passer au secrétariat\nPasser le test de niveau\nRégler les frais d’inscription", 4],
+                  ] as const
+                ).map(([label, k, ph, rows]) => (
+                  <div key={k} className="space-y-1.5">
+                    <Label htmlFor={`pn-${k}`}>{label}</Label>
+                    <Textarea id={`pn-${k}`} rows={rows} placeholder={ph.replace(/\\n/g, "\n")} value={f.details[k] ?? ""} onChange={(e) => detail(k, e.target.value)} />
+                  </div>
+                ))}
+              </div>
             </TabsContent>
             <TabsContent value="verification" className="space-y-5 pt-3">
               <div className="flex items-center gap-3 border-b border-border pb-4">

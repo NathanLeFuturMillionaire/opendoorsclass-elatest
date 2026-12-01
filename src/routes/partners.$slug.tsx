@@ -11,6 +11,9 @@ import {
   Mail,
   Clock,
   ExternalLink,
+  ClipboardList,
+  FileText,
+  CheckCircle2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getPublicPartners } from "@/lib/partner-directory.functions";
@@ -82,6 +85,10 @@ function Profile() {
   if (!p) return null;
   const d = p.details;
   const pid = p.id;
+  const lines = (v?: string | null) =>
+    (v ?? "").split("\n").map((l) => l.replace(/^[\s\-*•\d.)]+/, "").trim()).filter(Boolean);
+  const docs = lines(d.required_documents);
+  const steps = lines(d.enrollment_steps);
   const website = safePartnerUrl(d.website);
   const phone = partnerPhone(d.phone);
   const whatsapp = partnerPhone(d.whatsapp);
@@ -152,6 +159,68 @@ function Profile() {
                 <p className="mt-3 whitespace-pre-wrap leading-relaxed text-muted-foreground">
                   {p.description}
                 </p>
+              </section>
+            )}
+            {(d.monthly_fee || d.registration_fee || d.fees_note || docs.length > 0 || steps.length > 0) && (
+              <section className="mt-8 overflow-hidden rounded-2xl border border-brand-green/25 bg-card shadow-sm">
+                <div className="border-b border-border bg-brand-green/5 px-5 py-4">
+                  <h2 className="flex items-center gap-2 text-xl font-bold">
+                    <ClipboardList className="size-5 text-brand-green" />
+                    Inscription et tarifs
+                  </h2>
+                </div>
+                {(d.monthly_fee || d.registration_fee) && (
+                  <div className="grid gap-px bg-border sm:grid-cols-2">
+                    {d.monthly_fee && (
+                      <div className="bg-card p-5">
+                        <p className="text-xs font-semibold uppercase text-muted-foreground">Mensualité</p>
+                        <p className="mt-1 text-2xl font-extrabold text-brand-green">{d.monthly_fee}</p>
+                      </div>
+                    )}
+                    {d.registration_fee && (
+                      <div className="bg-card p-5">
+                        <p className="text-xs font-semibold uppercase text-muted-foreground">Frais d’inscription</p>
+                        <p className="mt-1 text-2xl font-extrabold">{d.registration_fee}</p>
+                      </div>
+                    )}
+                  </div>
+                )}
+                <div className="space-y-6 p-5">
+                  {d.fees_note && (
+                    <p className="whitespace-pre-wrap rounded-lg bg-muted/50 p-3 text-sm text-muted-foreground">{d.fees_note}</p>
+                  )}
+                  {docs.length > 0 && (
+                    <div>
+                      <h3 className="flex items-center gap-2 font-semibold">
+                        <FileText className="size-4 text-brand-green" />
+                        Pièces à fournir
+                      </h3>
+                      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                        {docs.map((doc) => (
+                          <li key={doc} className="flex items-start gap-2 text-sm">
+                            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-green" />
+                            <span className="min-w-0">{doc}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {steps.length > 0 && (
+                    <div>
+                      <h3 className="font-semibold">Modalités d’inscription</h3>
+                      <ol className="mt-3 space-y-3">
+                        {steps.map((step, i) => (
+                          <li key={`${i}-${step}`} className="flex items-start gap-3 text-sm">
+                            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-green text-xs font-bold text-brand-green-foreground">
+                              {i + 1}
+                            </span>
+                            <span className="min-w-0 pt-0.5">{step}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+                </div>
               </section>
             )}
             {(

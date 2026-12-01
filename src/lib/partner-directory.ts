@@ -56,6 +56,11 @@ export type PublicPartner = {
     training: string | null;
     services: string | null;
     hours: string | null;
+    required_documents?: string | null;
+    enrollment_steps?: string | null;
+    monthly_fee?: string | null;
+    registration_fee?: string | null;
+    fees_note?: string | null;
     online: boolean;
     in_person: boolean;
   };
