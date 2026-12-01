@@ -53,6 +53,8 @@ export const partnerDetailsSchema = z
   .object({
     online: z.boolean().default(false),
     in_person: z.boolean().default(false),
+    at_home: z.boolean().default(false),
+    in_company: z.boolean().default(false),
     gallery_paths: z.array(z.string().max(500)).max(12).default([]),
     email,
     phone,
@@ -203,6 +205,8 @@ export function emptyPartner(id: string): PartnerInput {
       gallery_paths: [],
       online: false,
       in_person: false,
+      at_home: false,
+      in_company: false,
       email: "",
       phone: "",
       whatsapp: "",

@@ -9,6 +9,19 @@ import {
 const id = "9ec80359-833d-4eef-800b-ded1e725bb33";
 const valid = () => ({ ...emptyPartner(id), name: "Centre exemple", slug: "centre-exemple" });
 describe("Partner Network rules", () => {
+  it("saves home training independently of existing training modes", () => {
+    const p = valid();
+    const saved = partnerSchema.parse({ ...p, details: { ...p.details, at_home: true } });
+    expect(saved.details.at_home).toBe(true);
+    expect(saved.details.in_company).toBe(false);
+    expect(saved.details.in_person).toBe(false);
+  });
+  it("saves company training together with home training", () => {
+    const p = valid();
+    const saved = partnerSchema.parse({ ...p, details: { ...p.details, at_home: true, in_company: true } });
+    expect(saved.details.in_company).toBe(true);
+    expect(saved.details.at_home).toBe(true);
+  });
   it("restricts staff access to existing owner and admin roles", () => {
     expect(partnerStaffAccess(["owner"])).toBe(true);
     expect(partnerStaffAccess(["admin"])).toBe(true);

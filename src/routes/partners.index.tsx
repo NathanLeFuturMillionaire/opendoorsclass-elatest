@@ -243,6 +243,8 @@ function Directory() {
                 <SelectItem value="all">Tous</SelectItem>
                 <SelectItem value="online">En ligne</SelectItem>
                 <SelectItem value="in_person">En présentiel</SelectItem>
+                <SelectItem value="at_home">À domicile</SelectItem>
+                <SelectItem value="in_company">En entreprise</SelectItem>
               </SelectContent>
             </Select>
           </div>

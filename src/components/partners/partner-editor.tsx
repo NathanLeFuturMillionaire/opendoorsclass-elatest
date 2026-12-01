@@ -408,6 +408,8 @@ export function PartnerEditor({
                   [
                     ["Formation en ligne", "online"],
                     ["Formation en présentiel", "in_person"],
+                    ["Formation à domicile", "at_home"],
+                    ["Formation en entreprise", "in_company"],
                   ] as const
                 ).map(([label, k]) => (
                   <div key={k} className="flex items-center gap-2">

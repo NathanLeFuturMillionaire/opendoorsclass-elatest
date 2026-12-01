@@ -1,5 +1,6 @@
 # Speaking reliability
 ## OpenDoorsClass Partner Network
+- [x] Ajouter les formations à domicile et en entreprise à la saisie, aux fiches publiques et aux filtres.
 - [x] Phase 1 : architecture, formulaires partenaires, catégories, statuts, vérification manuelle, médias privés et journal administratif
 - [ ] Validation de la première fiche partenaire, logo, modification et archivage. Blocage confirmé : aucun partenaire réel disponible pour l’instant.
 - [x] Phase 2 : annuaire public, profils, galerie, accueil, recherche géographique et intégration Google Maps, sans partenaires fictifs.

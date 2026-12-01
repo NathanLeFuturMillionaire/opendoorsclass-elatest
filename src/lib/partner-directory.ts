@@ -7,7 +7,7 @@ export const directoryFiltersSchema = z
     neighborhood: z.string().max(100).default(""),
     language: z.string().max(100).default(""),
     category: z.string().max(100).default(""),
-    mode: z.enum(["", "online", "in_person"]).default(""),
+    mode: z.enum(["", "online", "in_person", "at_home", "in_company"]).default(""),
     verified: z.boolean().default(false),
     featured: z.boolean().default(false),
     page: z.number().int().min(0).max(100000).default(0),
@@ -63,6 +63,8 @@ export type PublicPartner = {
     fees_note?: string | null;
     online: boolean;
     in_person: boolean;
+    at_home?: boolean;
+    in_company?: boolean;
   };
 };
 export type DirectoryResult = { rows: PublicPartner[]; total: number };

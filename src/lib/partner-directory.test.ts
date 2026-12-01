@@ -38,6 +38,8 @@ describe("Public partner directory", () => {
     );
   });
   it("only accepts supported training mode filters", () => {
+    expect(directoryFiltersSchema.parse({ mode: "at_home" }).mode).toBe("at_home");
+    expect(directoryFiltersSchema.parse({ mode: "in_company" }).mode).toBe("in_company");
     expect(directoryFiltersSchema.safeParse({ mode: "online" }).success).toBe(true);
     expect(directoryFiltersSchema.safeParse({ mode: "in_person" }).success).toBe(true);
     expect(directoryFiltersSchema.safeParse({ mode: "internal_notes" }).success).toBe(false);

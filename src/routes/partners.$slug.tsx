@@ -256,11 +256,13 @@ function Profile() {
                 </div>
               </section>
             )}
-            {(d.online || d.in_person) && (
+            {(d.online || d.in_person || d.at_home || d.in_company) && (
               <p className="mt-6 text-sm font-semibold">
                 {[
                   d.online ? "Formation en ligne" : "",
                   d.in_person ? "Formation en présentiel" : "",
+                  d.at_home ? "Formation à domicile" : "",
+                  d.in_company ? "Formation en entreprise" : "",
                 ]
                   .filter(Boolean)
                   .join(" · ")}
