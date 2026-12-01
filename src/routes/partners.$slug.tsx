@@ -20,6 +20,8 @@ import {
   partnerPhone,
   partnerCoordinates,
 } from "@/lib/partner-directory";
+import { useEffect } from "react";
+import { trackPartnerEvent } from "@/lib/partner-tracking";
 const profileOptions = (slug: string) =>
   queryOptions({
     queryKey: ["public-partner", slug],
@@ -73,8 +75,13 @@ function Profile() {
   const { slug } = Route.useParams();
   const { data } = useSuspenseQuery(profileOptions(slug));
   const p = data.rows[0];
+  const trackedId = p?.id;
+  useEffect(() => {
+    if (trackedId) trackPartnerEvent(trackedId, "profile_view");
+  }, [trackedId]);
   if (!p) return null;
   const d = p.details;
+  const pid = p.id;
   const website = safePartnerUrl(d.website);
   const phone = partnerPhone(d.phone);
   const whatsapp = partnerPhone(d.whatsapp);
@@ -199,7 +206,7 @@ function Profile() {
                   asChild
                   className="bg-brand-green text-brand-green-foreground hover:bg-brand-green/90"
                 >
-                  <a href={website} target="_blank" rel="noopener noreferrer">
+                  <a href={website} onClick={() => trackPartnerEvent(pid, "website")} target="_blank" rel="noopener noreferrer">
                     <Globe className="mr-2 size-4" />
                     Visiter le site
                   </a>
@@ -207,7 +214,7 @@ function Profile() {
               )}
               {phone && (
                 <Button asChild variant="outline">
-                  <a href={`tel:${phone}`}>
+                  <a href={`tel:${phone}`} onClick={() => trackPartnerEvent(pid, "phone")}>
                     <Phone className="mr-2 size-4" />
                     Appeler
                   </a>
@@ -217,6 +224,7 @@ function Profile() {
                 <Button asChild variant="outline">
                   <a
                     href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}
+                    onClick={() => trackPartnerEvent(pid, "whatsapp")}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -227,7 +235,7 @@ function Profile() {
               )}
               {email && (
                 <Button asChild variant="outline">
-                  <a href={`mailto:${email}`}>
+                  <a href={`mailto:${email}`} onClick={() => trackPartnerEvent(pid, "email")}>
                     <Mail className="mr-2 size-4" />
                     Envoyer un e-mail
                   </a>
@@ -235,7 +243,7 @@ function Profile() {
               )}
               {directions && (
                 <Button asChild variant="outline">
-                  <a href={directions} target="_blank" rel="noopener noreferrer">
+                  <a href={directions} onClick={() => trackPartnerEvent(pid, "directions")} target="_blank" rel="noopener noreferrer">
                     <MapPin className="mr-2 size-4" />
                     Itinéraire
                   </a>
@@ -280,6 +288,7 @@ function Profile() {
                   <a
                     key={k}
                     href={url}
+                    onClick={() => trackPartnerEvent(pid, "social")}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-1 text-sm text-brand-green underline"

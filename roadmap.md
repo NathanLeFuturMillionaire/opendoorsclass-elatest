@@ -4,7 +4,8 @@
 - [ ] Validation de la première fiche partenaire, logo, modification et archivage. Blocage confirmé : aucun partenaire réel disponible pour l’instant.
 - [x] Phase 2 : annuaire public, profils, galerie, accueil, recherche géographique et intégration Google Maps, sans partenaires fictifs.
 - [ ] Validation de phase 2 avec fiches réelles, photos, défilement et marqueurs. Blocages : aucun partenaire disponible et Google Maps non testable dans le navigateur du sandbox ; contrôle requis sur le site publié.
-- [ ] Phase 3 : événements réels, déduplication, statistiques et graphiques. Dépend de la présence publique de phase 2.
+- [x] Phase 3 : clics réels (vues, WhatsApp, appel, e-mail, site, itinéraire, réseaux), déduplication 30 min, onglet Statistiques admin.
+- [ ] Vérifier les premiers clics réels. Blocage : aucun partenaire publié.
 - [ ] Phase 4 : candidatures, demandes consenties, prospects, attribution et conversions documentées. Dépend des fiches publiques.
 - [ ] Phase 5 : commissions facultatives, paiements confirmés et rapports PDF/CSV. Dépend des conversions documentées.
 - [ ] Phase 6 : accès partenaires et responsables affectés, sans comptes automatiques. Relations préparées, portail non activé.

@@ -493,6 +493,39 @@ export type Database = {
           },
         ]
       }
+      partner_events: {
+        Row: {
+          created_at: string
+          event_type: string
+          id: string
+          partner_id: string
+          visitor_key: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          event_type: string
+          id?: string
+          partner_id: string
+          visitor_key: string
+        }
+        Update: {
+          created_at?: string
+          event_type?: string
+          id?: string
+          partner_id?: string
+          visitor_key?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_events_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       partner_user_assignments: {
         Row: {
           access_kind: string
@@ -2671,6 +2704,16 @@ export type Database = {
         Args: { p_amount: number; p_user_id: string }
         Returns: undefined
       }
+      pn_event_stats: {
+        Args: { _days: number }
+        Returns: {
+          event_type: string
+          partner_id: string
+          partner_name: string
+          total: number
+          visitors: number
+        }[]
+      }
       pn_is_staff: { Args: { _uid: string }; Returns: boolean }
       pn_public_categories: { Args: Record<PropertyKey, never>; Returns: Json }
       pn_public_directory: { Args: { _filters?: Json }; Returns: Json }
@@ -2678,6 +2721,10 @@ export type Database = {
       pn_save_partner: {
         Args: { _category_ids: string[]; _data: Json; _version?: number }
         Returns: string
+      }
+      pn_track_event: {
+        Args: { _event_type: string; _partner_id: string; _visitor_key: string }
+        Returns: boolean
       }
       process_profile_update: { Args: { _user_id: string }; Returns: Json }
       process_test_completion: { Args: { _session_id: string }; Returns: Json }

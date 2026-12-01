@@ -69,3 +69,9 @@ export const savePartnerCategory = createServerFn({method:"POST"}).middleware([r
 export const listPartnerActivity = createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).inputValidator((v:{partner_id?:string;page:number})=>z.object({partner_id:z.string().uuid().optional(),page:z.number().int().min(0).max(100000)}).parse(v)).handler(async ({context,data})=>{
  await requireStaff(context.supabase,context.userId); let q=context.supabase.from("partner_activity_logs").select("id,partner_id,entity_type,entity_id,action,actor_id,created_at,old_value,new_value",{count:"exact"}).order("created_at",{ascending:false}); if(data.partner_id)q=q.eq("partner_id",data.partner_id); const {data:rows,count,error}=await q.range(data.page*20,data.page*20+19); if(error)throw new Error("Journal indisponible.");return {rows:rows ?? [],total:count ?? 0};
 });
+export const getPartnerEventStats = createServerFn({method:"POST"}).middleware([requireSupabaseAuth]).inputValidator((v:{days:number})=>z.object({days:z.number().int().min(1).max(365)}).parse(v)).handler(async ({context,data})=>{
+ await requireStaff(context.supabase,context.userId);
+ const {data:rows,error}=await context.supabase.rpc("pn_event_stats",{_days:data.days});
+ if(error)throw new Error("Statistiques indisponibles.");
+ return (rows ?? []).map(r=>({partner_id:r.partner_id,partner_name:r.partner_name,event_type:r.event_type,total:Number(r.total),visitors:Number(r.visitors)}));
+});
