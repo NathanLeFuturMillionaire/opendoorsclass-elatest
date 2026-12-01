@@ -316,6 +316,13 @@
       "when": 1796139855303,
       "tag": "0044_partner_home_and_company_training",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1796140335671,
+      "tag": "0045_partner_reviews_and_short_links",
+      "breakpoints": true
     }
   ]
 }

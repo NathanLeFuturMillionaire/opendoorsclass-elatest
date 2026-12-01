@@ -47,6 +47,7 @@ import {
   type PartnerCategory,
 } from "@/lib/partners";
 import { savePartner } from "@/lib/partners.functions";
+import { PartnerReviewAdmin } from "@/components/partners/partner-review-admin";
 
 export function PartnerEditor({
   person,
@@ -206,6 +207,7 @@ export function PartnerEditor({
                 <TabsTrigger value="services">Formations</TabsTrigger>
                 <TabsTrigger value="verification">Vérification</TabsTrigger>
                 <TabsTrigger value="internal">Gestion</TabsTrigger>
+                <TabsTrigger value="reviews">Avis et lien</TabsTrigger>
                 <TabsTrigger value="preview">
                   <Eye className="mr-1 size-4" />
                   Aperçu
@@ -654,6 +656,9 @@ export function PartnerEditor({
                   {f.archived_at ? "Restaurer la fiche" : "Archiver la fiche"}
                 </Button>
               )}
+            </TabsContent>
+            <TabsContent value="reviews" className="pt-3">
+              {person ? <PartnerReviewAdmin partnerId={person.id} isPublic={person.status === "active" && person.public_visible && !person.archived_at} /> : <p className="py-5 text-sm text-muted-foreground">Enregistrez d’abord le partenaire pour générer son lien et recevoir ses avis.</p>}
             </TabsContent>
             <TabsContent value="preview" className="space-y-5 pt-3">
               {cover && (

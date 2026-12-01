@@ -526,6 +526,96 @@ export type Database = {
           },
         ]
       }
+      partner_review_links: {
+        Row: {
+          code: string
+          created_at: string
+          partner_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code?: string
+          created_at?: string
+          partner_id: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          partner_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_review_links_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: true
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_reviews: {
+        Row: {
+          comment: string
+          consent: boolean
+          created_at: string
+          display_name: string
+          id: string
+          ip_hash: string
+          moderated_at: string | null
+          moderated_by: string | null
+          partner_id: string
+          photo_hash: string
+          photo_path: string
+          rating: number
+          status: string
+          visitor_hash: string
+          would_recommend: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          comment: string
+          consent: boolean
+          created_at?: string
+          display_name: string
+          id: string
+          ip_hash: string
+          moderated_at?: string | null
+          moderated_by?: string | null
+          partner_id: string
+          photo_hash: string
+          photo_path: string
+          rating: number
+          status?: string
+          visitor_hash: string
+          would_recommend: boolean
+        }
+        Update: {
+          comment?: string
+          consent?: boolean
+          created_at?: string
+          display_name?: string
+          id?: string
+          ip_hash?: string
+          moderated_at?: string | null
+          moderated_by?: string | null
+          partner_id?: string
+          photo_hash?: string
+          photo_path?: string
+          rating?: number
+          status?: string
+          visitor_hash?: string
+          would_recommend?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_reviews_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       partner_user_assignments: {
         Row: {
           access_kind: string
@@ -2714,10 +2804,41 @@ export type Database = {
           visitors: number
         }[]
       }
+      pn_finish_review: {
+        Args: { _id: string; _visitor: string }
+        Returns: undefined
+      }
+      pn_generate_review_link: {
+        Args: { _partner_id: string }
+        Returns: string
+      }
       pn_is_staff: { Args: { _uid: string }; Returns: boolean }
+      pn_moderate_review: {
+        Args: { _id: string; _status: string }
+        Returns: undefined
+      }
       pn_public_categories: { Args: Record<PropertyKey, never>; Returns: Json }
       pn_public_directory: { Args: { _filters?: Json }; Returns: Json }
       pn_public_directory_v2: { Args: { _filters?: Json }; Returns: Json }
+      pn_public_reviews: {
+        Args: { _page?: number; _slug: string }
+        Returns: Json
+      }
+      pn_reserve_review: {
+        Args: {
+          _code: string
+          _comment: string
+          _id: string
+          _ip: string
+          _name: string
+          _photo_hash: string
+          _rating: number
+          _recommend: boolean
+          _visitor: string
+        }
+        Returns: Json
+      }
+      pn_review_context: { Args: { _code: string }; Returns: Json }
       pn_save_partner: {
         Args: { _category_ids: string[]; _data: Json; _version?: number }
         Returns: string

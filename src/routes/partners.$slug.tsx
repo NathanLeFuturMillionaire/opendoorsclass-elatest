@@ -25,6 +25,7 @@ import {
 } from "@/lib/partner-directory";
 import { useEffect } from "react";
 import { trackPartnerEvent } from "@/lib/partner-tracking";
+import { PartnerPublicReviews } from "@/components/partners/partner-reviews";
 const profileOptions = (slug: string) =>
   queryOptions({
     queryKey: ["public-partner", slug],
@@ -268,6 +269,7 @@ function Profile() {
                   .join(" · ")}
               </p>
             )}
+            <PartnerPublicReviews key={p.slug} slug={p.slug} />
           </div>
           <aside className="space-y-6">
             <h2 className="text-lg font-bold">Contacter l’établissement</h2>

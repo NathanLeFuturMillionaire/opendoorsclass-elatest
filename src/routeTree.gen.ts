@@ -32,6 +32,7 @@ import { Route as AuthenticatedPaiementRetourRouteImport } from './routes/_authe
 import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
 import { Route as AuthenticatedTableauDeBordRouteImport } from './routes/_authenticated/tableau-de-bord'
 import { Route as AuthenticatedTestRouteImport } from './routes/_authenticated/test'
+import { Route as AvisCodeRouteImport } from './routes/avis.$code'
 import { Route as LeveltestLangRouteImport } from './routes/leveltest.$lang'
 import { Route as PartnersIndexRouteImport } from './routes/partners.index'
 import { Route as PartnersSlugRouteImport } from './routes/partners.$slug'
@@ -180,6 +181,11 @@ const AuthenticatedTestRoute = AuthenticatedTestRouteImport.update({
   id: '/test',
   path: '/test',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AvisCodeRoute = AvisCodeRouteImport.update({
+  id: '/avis/$code',
+  path: '/avis/$code',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const LeveltestLangRoute = LeveltestLangRouteImport.update({
   id: '/leveltest/$lang',
@@ -362,6 +368,7 @@ export interface FileRoutesByFullPath {
   '/profil': typeof AuthenticatedProfilRoute
   '/tableau-de-bord': typeof AuthenticatedTableauDeBordRoute
   '/test': typeof AuthenticatedTestRoute
+  '/avis/$code': typeof AvisCodeRoute
   '/leveltest/$lang': typeof LeveltestLangRoute
   '/partners/$slug': typeof PartnersSlugRoute
   '/profile/$id': typeof ProfileIdRoute
@@ -412,6 +419,7 @@ export interface FileRoutesByTo {
   '/profil': typeof AuthenticatedProfilRoute
   '/tableau-de-bord': typeof AuthenticatedTableauDeBordRoute
   '/test': typeof AuthenticatedTestRoute
+  '/avis/$code': typeof AvisCodeRoute
   '/leveltest/$lang': typeof LeveltestLangRoute
   '/partners/$slug': typeof PartnersSlugRoute
   '/profile/$id': typeof ProfileIdRoute
@@ -466,6 +474,7 @@ export interface FileRoutesById {
   '/_authenticated/profil': typeof AuthenticatedProfilRoute
   '/_authenticated/tableau-de-bord': typeof AuthenticatedTableauDeBordRoute
   '/_authenticated/test': typeof AuthenticatedTestRoute
+  '/avis/$code': typeof AvisCodeRoute
   '/leveltest/$lang': typeof LeveltestLangRoute
   '/partners/$slug': typeof PartnersSlugRoute
   '/profile/$id': typeof ProfileIdRoute
@@ -520,6 +529,7 @@ export interface FileRouteTypes {
     | '/profil'
     | '/tableau-de-bord'
     | '/test'
+    | '/avis/$code'
     | '/leveltest/$lang'
     | '/partners/$slug'
     | '/profile/$id'
@@ -570,6 +580,7 @@ export interface FileRouteTypes {
     | '/profil'
     | '/tableau-de-bord'
     | '/test'
+    | '/avis/$code'
     | '/leveltest/$lang'
     | '/partners/$slug'
     | '/profile/$id'
@@ -623,6 +634,7 @@ export interface FileRouteTypes {
     | '/_authenticated/profil'
     | '/_authenticated/tableau-de-bord'
     | '/_authenticated/test'
+    | '/avis/$code'
     | '/leveltest/$lang'
     | '/partners/$slug'
     | '/profile/$id'
@@ -668,6 +680,7 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SpanishTestRoute: typeof SpanishTestRoute
+  AvisCodeRoute: typeof AvisCodeRoute
   LeveltestLangRoute: typeof LeveltestLangRoute
   ProfileIdRoute: typeof ProfileIdRoute
   ReadingWorkshopLoginRoute: typeof ReadingWorkshopLoginRoute
@@ -839,6 +852,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/test'
       preLoaderRoute: typeof AuthenticatedTestRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/avis/$code': {
+      id: '/avis/$code'
+      path: '/avis/$code'
+      fullPath: '/avis/$code'
+      preLoaderRoute: typeof AvisCodeRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/leveltest/$lang': {
       id: '/leveltest/$lang'
@@ -1151,6 +1171,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SpanishTestRoute: SpanishTestRoute,
+  AvisCodeRoute: AvisCodeRoute,
   LeveltestLangRoute: LeveltestLangRoute,
   ProfileIdRoute: ProfileIdRoute,
   ReadingWorkshopLoginRoute: ReadingWorkshopLoginRoute,
