@@ -27,6 +27,7 @@ export function SiteFooter() {
             <h4 className="text-sm font-semibold">Navigation</h4>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li><Link to="/services" className="hover:text-foreground">Tous les services</Link></li>
+              <li><Link to="/partners" className="hover:text-foreground">Centres partenaires</Link></li>
               <li><Link to="/a-propos" className="hover:text-foreground">À propos</Link></li>
               <li><Link to="/cecr-niveaux-anglais" className="hover:text-foreground">Niveaux d'anglais CECRL</Link></li>
               <li><Link to="/leaderboards" className="hover:text-foreground">Classements</Link></li>

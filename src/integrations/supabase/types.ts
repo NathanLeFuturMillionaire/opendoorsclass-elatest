@@ -2672,6 +2672,9 @@ export type Database = {
         Returns: undefined
       }
       pn_is_staff: { Args: { _uid: string }; Returns: boolean }
+      pn_public_categories: { Args: Record<PropertyKey, never>; Returns: Json }
+      pn_public_directory: { Args: { _filters?: Json }; Returns: Json }
+      pn_public_directory_v2: { Args: { _filters?: Json }; Returns: Json }
       pn_save_partner: {
         Args: { _category_ids: string[]; _data: Json; _version?: number }
         Returns: string

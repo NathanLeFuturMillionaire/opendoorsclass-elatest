@@ -18,6 +18,7 @@ import { Route as CertifiesRouteImport } from './routes/certifies'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FormationAnglaisProgrammeRouteImport } from './routes/formation-anglais-programme'
 import { Route as LeaderboardsRouteImport } from './routes/leaderboards'
+import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -32,6 +33,8 @@ import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedTableauDeBordRouteImport } from './routes/_authenticated/tableau-de-bord'
 import { Route as AuthenticatedTestRouteImport } from './routes/_authenticated/test'
 import { Route as LeveltestLangRouteImport } from './routes/leveltest.$lang'
+import { Route as PartnersIndexRouteImport } from './routes/partners.index'
+import { Route as PartnersSlugRouteImport } from './routes/partners.$slug'
 import { Route as ProfileIdRouteImport } from './routes/profile.$id'
 import { Route as ReadingWorkshopIndexRouteImport } from './routes/reading-workshop.index'
 import { Route as ReadingWorkshopLoginRouteImport } from './routes/reading-workshop.login'
@@ -101,6 +104,11 @@ const FormationAnglaisProgrammeRoute =
 const LeaderboardsRoute = LeaderboardsRouteImport.update({
   id: '/leaderboards',
   path: '/leaderboards',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnersRoute = PartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -177,6 +185,16 @@ const LeveltestLangRoute = LeveltestLangRouteImport.update({
   id: '/leveltest/$lang',
   path: '/leveltest/$lang',
   getParentRoute: () => rootRouteImport,
+} as any)
+const PartnersIndexRoute = PartnersIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PartnersRoute,
+} as any)
+const PartnersSlugRoute = PartnersSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => PartnersRoute,
 } as any)
 const ProfileIdRoute = ProfileIdRouteImport.update({
   id: '/profile/$id',
@@ -330,6 +348,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/formation-anglais-programme': typeof FormationAnglaisProgrammeRoute
   '/leaderboards': typeof LeaderboardsRoute
+  '/partners': typeof PartnersRouteWithChildren
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -344,8 +363,10 @@ export interface FileRoutesByFullPath {
   '/tableau-de-bord': typeof AuthenticatedTableauDeBordRoute
   '/test': typeof AuthenticatedTestRoute
   '/leveltest/$lang': typeof LeveltestLangRoute
+  '/partners/$slug': typeof PartnersSlugRoute
   '/profile/$id': typeof ProfileIdRoute
   '/reading-workshop/login': typeof ReadingWorkshopLoginRoute
+  '/partners/': typeof PartnersIndexRoute
   '/reading-workshop/': typeof ReadingWorkshopIndexRoute
   '/admin/avis': typeof AuthenticatedAdminAvisRoute
   '/admin/candidats': typeof AuthenticatedAdminCandidatsRoute
@@ -392,8 +413,10 @@ export interface FileRoutesByTo {
   '/tableau-de-bord': typeof AuthenticatedTableauDeBordRoute
   '/test': typeof AuthenticatedTestRoute
   '/leveltest/$lang': typeof LeveltestLangRoute
+  '/partners/$slug': typeof PartnersSlugRoute
   '/profile/$id': typeof ProfileIdRoute
   '/reading-workshop/login': typeof ReadingWorkshopLoginRoute
+  '/partners': typeof PartnersIndexRoute
   '/reading-workshop': typeof ReadingWorkshopIndexRoute
   '/admin/avis': typeof AuthenticatedAdminAvisRoute
   '/admin/candidats': typeof AuthenticatedAdminCandidatsRoute
@@ -429,6 +452,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/formation-anglais-programme': typeof FormationAnglaisProgrammeRoute
   '/leaderboards': typeof LeaderboardsRoute
+  '/partners': typeof PartnersRouteWithChildren
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -443,8 +467,10 @@ export interface FileRoutesById {
   '/_authenticated/tableau-de-bord': typeof AuthenticatedTableauDeBordRoute
   '/_authenticated/test': typeof AuthenticatedTestRoute
   '/leveltest/$lang': typeof LeveltestLangRoute
+  '/partners/$slug': typeof PartnersSlugRoute
   '/profile/$id': typeof ProfileIdRoute
   '/reading-workshop/login': typeof ReadingWorkshopLoginRoute
+  '/partners/': typeof PartnersIndexRoute
   '/reading-workshop/': typeof ReadingWorkshopIndexRoute
   '/_authenticated/admin/avis': typeof AuthenticatedAdminAvisRoute
   '/_authenticated/admin/candidats': typeof AuthenticatedAdminCandidatsRoute
@@ -480,6 +506,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/formation-anglais-programme'
     | '/leaderboards'
+    | '/partners'
     | '/reset-password'
     | '/services'
     | '/sitemap.xml'
@@ -494,8 +521,10 @@ export interface FileRouteTypes {
     | '/tableau-de-bord'
     | '/test'
     | '/leveltest/$lang'
+    | '/partners/$slug'
     | '/profile/$id'
     | '/reading-workshop/login'
+    | '/partners/'
     | '/reading-workshop/'
     | '/admin/avis'
     | '/admin/candidats'
@@ -542,8 +571,10 @@ export interface FileRouteTypes {
     | '/tableau-de-bord'
     | '/test'
     | '/leveltest/$lang'
+    | '/partners/$slug'
     | '/profile/$id'
     | '/reading-workshop/login'
+    | '/partners'
     | '/reading-workshop'
     | '/admin/avis'
     | '/admin/candidats'
@@ -578,6 +609,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/formation-anglais-programme'
     | '/leaderboards'
+    | '/partners'
     | '/reset-password'
     | '/services'
     | '/sitemap.xml'
@@ -592,8 +624,10 @@ export interface FileRouteTypes {
     | '/_authenticated/tableau-de-bord'
     | '/_authenticated/test'
     | '/leveltest/$lang'
+    | '/partners/$slug'
     | '/profile/$id'
     | '/reading-workshop/login'
+    | '/partners/'
     | '/reading-workshop/'
     | '/_authenticated/admin/avis'
     | '/_authenticated/admin/candidats'
@@ -629,6 +663,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FormationAnglaisProgrammeRoute: typeof FormationAnglaisProgrammeRoute
   LeaderboardsRoute: typeof LeaderboardsRoute
+  PartnersRoute: typeof PartnersRouteWithChildren
   ResetPasswordRoute: typeof ResetPasswordRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -705,6 +740,13 @@ declare module '@tanstack/react-router' {
       path: '/leaderboards'
       fullPath: '/leaderboards'
       preLoaderRoute: typeof LeaderboardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partners': {
+      id: '/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof PartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -804,6 +846,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/leveltest/$lang'
       preLoaderRoute: typeof LeveltestLangRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/partners/': {
+      id: '/partners/'
+      path: '/'
+      fullPath: '/partners/'
+      preLoaderRoute: typeof PartnersIndexRouteImport
+      parentRoute: typeof PartnersRoute
+    }
+    '/partners/$slug': {
+      id: '/partners/$slug'
+      path: '/$slug'
+      fullPath: '/partners/$slug'
+      preLoaderRoute: typeof PartnersSlugRouteImport
+      parentRoute: typeof PartnersRoute
     }
     '/profile/$id': {
       id: '/profile/$id'
@@ -1066,6 +1122,20 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface PartnersRouteChildren {
+  PartnersSlugRoute: typeof PartnersSlugRoute
+  PartnersIndexRoute: typeof PartnersIndexRoute
+}
+
+const PartnersRouteChildren: PartnersRouteChildren = {
+  PartnersSlugRoute: PartnersSlugRoute,
+  PartnersIndexRoute: PartnersIndexRoute,
+}
+
+const PartnersRouteWithChildren = PartnersRoute._addFileChildren(
+  PartnersRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -1076,6 +1146,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FormationAnglaisProgrammeRoute: FormationAnglaisProgrammeRoute,
   LeaderboardsRoute: LeaderboardsRoute,
+  PartnersRoute: PartnersRouteWithChildren,
   ResetPasswordRoute: ResetPasswordRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

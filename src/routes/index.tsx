@@ -14,6 +14,7 @@ import { WhySection } from "@/components/home/why-section";
 import { RwReviewsSection } from "@/components/home/rw-reviews-section";
 import { CommunityGlobeSection } from "@/components/home/community-globe-section";
 import { Reveal } from "@/components/home/reveal";
+import { PartnerShowcase } from "@/components/home/partner-showcase";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -82,6 +83,7 @@ function HomePage() {
         <ReadingStatsSection />
         <CommunityGlobeSection />
         <RwReviewsSection />
+        <PartnerShowcase />
         <ReadingDemo />
         <ApproachSection />
         <WhySection />

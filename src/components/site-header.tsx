@@ -21,6 +21,7 @@ export function SiteHeader() {
   const NAV: { to: string; label: string; icon?: ReactNode }[] = [
     { to: "/", label: "Accueil" },
     { to: "/services", label: "Nos services" },
+    { to: "/partners", label: "Partenaires" },
     { to: "/a-propos", label: "À propos" },
     { to: "/#approche", label: "Notre approche" },
     { to: "/contact", label: "Contact" },
@@ -66,7 +67,7 @@ export function SiteHeader() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-5 lg:gap-6 lg:flex">
+        <nav className="hidden items-center gap-3 xl:gap-6 lg:flex">
           {NAV.map((item) => (
             <a
               key={item.to}
