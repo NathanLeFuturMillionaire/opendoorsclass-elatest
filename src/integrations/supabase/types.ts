@@ -392,6 +392,234 @@ export type Database = {
         }
         Relationships: []
       }
+      partner_activity_logs: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          entity_id: string
+          entity_type: string
+          id: string
+          new_value: Json | null
+          old_value: Json | null
+          partner_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          entity_id: string
+          entity_type: string
+          id?: string
+          new_value?: Json | null
+          old_value?: Json | null
+          partner_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          entity_id?: string
+          entity_type?: string
+          id?: string
+          new_value?: Json | null
+          old_value?: Json | null
+          partner_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_activity_logs_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_categories: {
+        Row: {
+          created_at: string
+          group_name: string
+          id: string
+          is_active: boolean
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          group_name: string
+          id?: string
+          is_active?: boolean
+          name: string
+        }
+        Update: {
+          created_at?: string
+          group_name?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+        }
+        Relationships: []
+      }
+      partner_category_assignments: {
+        Row: {
+          category_id: string
+          partner_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          category_id: string
+          partner_id: string
+        }
+        Update: {
+          category_id?: string
+          partner_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_category_assignments_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "partner_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partner_category_assignments_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_user_assignments: {
+        Row: {
+          access_kind: string
+          created_at: string
+          partner_id: string
+          portal_enabled: boolean
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_kind: string
+          created_at?: string
+          partner_id: string
+          portal_enabled?: boolean
+          user_id: string
+        }
+        Update: {
+          access_kind?: string
+          created_at?: string
+          partner_id?: string
+          portal_enabled?: boolean
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_user_assignments_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partners: {
+        Row: {
+          archived_at: string | null
+          city: string
+          commercial_name: string
+          country: string
+          cover_path: string | null
+          created_at: string
+          created_by: string | null
+          description: string
+          details: NonNullable<Json>
+          featured: boolean
+          id: string
+          internal_notes: string
+          joined_on: string | null
+          logo_path: string | null
+          name: string
+          partnership_model: string
+          public_visible: boolean
+          short_description: string
+          slug: string
+          sort_order: number
+          status: string
+          updated_at: string
+          updated_by: string | null
+          verification: NonNullable<Json>
+          verified: boolean
+          verified_at: string | null
+          verified_by: string | null
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          city?: string
+          commercial_name?: string
+          country?: string
+          cover_path?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          details?: NonNullable<Json>
+          featured?: boolean
+          id?: string
+          internal_notes?: string
+          joined_on?: string | null
+          logo_path?: string | null
+          name: string
+          partnership_model?: string
+          public_visible?: boolean
+          short_description?: string
+          slug: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+          verification?: NonNullable<Json>
+          verified?: boolean
+          verified_at?: string | null
+          verified_by?: string | null
+          version?: number
+        }
+        Update: {
+          archived_at?: string | null
+          city?: string
+          commercial_name?: string
+          country?: string
+          cover_path?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          details?: NonNullable<Json>
+          featured?: boolean
+          id?: string
+          internal_notes?: string
+          joined_on?: string | null
+          logo_path?: string | null
+          name?: string
+          partnership_model?: string
+          public_visible?: boolean
+          short_description?: string
+          slug?: string
+          sort_order?: number
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+          verification?: NonNullable<Json>
+          verified?: boolean
+          verified_at?: string | null
+          verified_by?: string | null
+          version?: number
+        }
+        Relationships: []
+      }
       payments: {
         Row: {
           amount: number
@@ -2442,6 +2670,11 @@ export type Database = {
       increment_credits: {
         Args: { p_amount: number; p_user_id: string }
         Returns: undefined
+      }
+      pn_is_staff: { Args: { _uid: string }; Returns: boolean }
+      pn_save_partner: {
+        Args: { _category_ids: string[]; _data: Json; _version?: number }
+        Returns: string
       }
       process_profile_update: { Args: { _user_id: string }; Returns: Json }
       process_test_completion: { Args: { _session_id: string }; Returns: Json }

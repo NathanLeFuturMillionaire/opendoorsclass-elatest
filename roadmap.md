@@ -1,4 +1,14 @@
 # Speaking reliability
+## OpenDoorsClass Partner Network
+- [x] Phase 1 : architecture, formulaires partenaires, catégories, statuts, vérification manuelle, médias privés et journal administratif
+- [ ] Validation de la première fiche partenaire, logo, modification et archivage. Blocage : attente des informations d’un partenaire réel, aucun établissement fictif autorisé.
+- [ ] Phase 2 : annuaire public, profils, accueil, recherche et carte. Étape suivante du programme, non livrée dans cette première phase.
+- [ ] Phase 3 : événements réels, déduplication, statistiques et graphiques. Dépend de la présence publique de phase 2.
+- [ ] Phase 4 : candidatures, demandes consenties, prospects, attribution et conversions documentées. Dépend des fiches publiques.
+- [ ] Phase 5 : commissions facultatives, paiements confirmés et rapports PDF/CSV. Dépend des conversions documentées.
+- [ ] Phase 6 : accès partenaires et responsables affectés, sans comptes automatiques. Relations préparées, portail non activé.
+- [ ] Phase 7 : validation transversale des parcours, sécurité et performance. Dépend de la livraison des phases précédentes.
+
 - [x] Audit English audio capture and final transcript loss.
 - [x] Correct complete capture, final transcription assembly and explicit recording states.
 - [x] Retain original private audio and enable authorized coach playback.

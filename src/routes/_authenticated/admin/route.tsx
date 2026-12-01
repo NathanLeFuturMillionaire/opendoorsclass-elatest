@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { getAdminContext } from "@/lib/admin.functions";
-import { LayoutDashboard, Users, MessageSquareText, HelpCircle, Award, Shield, ScrollText, ArrowLeft, Wallet, Menu, BellRing } from "lucide-react";
+import { LayoutDashboard, Users, MessageSquareText, HelpCircle, Award, Shield, ScrollText, ArrowLeft, Wallet, Menu, BellRing, Network } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -42,6 +42,7 @@ function AdminLayout() {
 
   const nav: Array<{ to: string; label: string; icon: any; exact?: boolean; adminOnly?: boolean; ownerOnly?: boolean }> = [
     { to: "/admin", label: "Tableau de bord", icon: LayoutDashboard, exact: true },
+    { to: "/admin/partners", label: "Partner Network", icon: Network, adminOnly: true },
     { to: "/admin/candidats", label: "Candidats", icon: Users },
     { to: "/admin/questions", label: "Questions", icon: HelpCircle, adminOnly: true },
     { to: "/admin/avis", label: "Avis", icon: MessageSquareText },
