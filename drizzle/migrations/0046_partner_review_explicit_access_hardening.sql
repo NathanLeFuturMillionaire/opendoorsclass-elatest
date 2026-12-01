@@ -1,0 +1,10 @@
+REVOKE ALL ON TABLE public.partner_reviews,public.partner_review_links FROM anon,authenticated;
+GRANT SELECT ON TABLE public.partner_reviews,public.partner_review_links TO authenticated;
+GRANT ALL ON TABLE public.partner_reviews,public.partner_review_links TO service_role;
+REVOKE ALL ON FUNCTION public.pn_reserve_review(text,uuid,text,integer,text,boolean,text,text,text) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.pn_reserve_review(text,uuid,text,integer,text,boolean,text,text,text) TO service_role;
+REVOKE ALL ON FUNCTION public.pn_finish_review(uuid,text) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.pn_finish_review(uuid,text) TO service_role;
+REVOKE ALL ON FUNCTION public.pn_generate_review_link(uuid) FROM PUBLIC,anon;
+REVOKE ALL ON FUNCTION public.pn_moderate_review(uuid,text) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.pn_generate_review_link(uuid),public.pn_moderate_review(uuid,text) TO authenticated;

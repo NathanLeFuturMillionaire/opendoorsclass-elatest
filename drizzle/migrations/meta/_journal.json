@@ -323,6 +323,13 @@
       "when": 1796140335671,
       "tag": "0045_partner_reviews_and_short_links",
       "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1796140681154,
+      "tag": "0046_partner_review_explicit_access_hardening",
+      "breakpoints": true
     }
   ]
 }
