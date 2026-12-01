@@ -1,8 +1,5 @@
--- Pending: Lovable Cloud was paused when the migration was requested.
--- Apply via the migration tool after resuming Cloud, before publishing the community data endpoint.
 ALTER TABLE public.rw_learners ALTER COLUMN community_visible SET DEFAULT false;
 UPDATE public.rw_learners SET community_visible=false WHERE community_visible=true;
-COMMENT ON COLUMN public.rw_learners.community_visible IS 'Explicit staff-confirmed learner permission for public portrait, first name + initial, level and validated reading statistics. Private by default.';
 CREATE OR REPLACE FUNCTION public.rw_community_visibility_guard() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
 BEGIN
  IF (TG_OP='INSERT' AND NEW.community_visible) OR (TG_OP='UPDATE' AND NEW.community_visible IS DISTINCT FROM OLD.community_visible) THEN
@@ -10,6 +7,7 @@ BEGIN
  END IF;
  RETURN NEW;
 END $$;
+DROP TRIGGER IF EXISTS rw_community_visibility_guard ON public.rw_learners;
 CREATE TRIGGER rw_community_visibility_guard BEFORE INSERT OR UPDATE ON public.rw_learners FOR EACH ROW EXECUTE FUNCTION public.rw_community_visibility_guard();
 CREATE OR REPLACE FUNCTION public.rw_public_community() RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$
  WITH approved AS (
