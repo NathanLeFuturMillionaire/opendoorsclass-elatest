@@ -26,8 +26,8 @@ export function PartnerReviewForm({ code, centre }: { code: string; centre: { na
   const input = useRef<HTMLInputElement>(null);
   const send = useServerFn(submitPartnerReview);
   useEffect(() => {
-    let visitor = crypto.randomUUID();
-    let id = crypto.randomUUID();
+    let visitor: string = crypto.randomUUID();
+    let id: string = crypto.randomUUID();
     try {
       visitor = localStorage.getItem("pn-review-visitor") || visitor;
       id = localStorage.getItem(`pn-review-request:${code}`) || id;

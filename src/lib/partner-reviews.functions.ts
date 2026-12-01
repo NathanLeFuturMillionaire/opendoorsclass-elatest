@@ -47,7 +47,7 @@ export const getPublicPartnerReviews = createServerFn({ method: "GET" })
   });
 
 async function hash(value: string | Uint8Array) {
-  const digest = await crypto.subtle.digest("SHA-256", typeof value === "string" ? new TextEncoder().encode(value) : value);
+  const digest = await crypto.subtle.digest("SHA-256", typeof value === "string" ? new TextEncoder().encode(value) : new Uint8Array(value));
   return Array.from(new Uint8Array(digest), v => v.toString(16).padStart(2, "0")).join("");
 }
 export const submitPartnerReview = createServerFn({ method: "POST" })

@@ -10,7 +10,7 @@ export const partnerReviewSchema = z.object({
   rating: z.number().int().min(1, "Choisissez une note.").max(5),
   comment: z.string().trim().min(10, "Écrivez au moins 10 caractères.").max(2000).transform(v => v.replace(/[\u2014\u2013\u2011]/g, ", ")),
   would_recommend: z.boolean(),
-  consent: z.literal(true, { error: "Votre accord de publication est nécessaire." }),
+  consent: z.literal(true, { message: "Votre accord de publication est nécessaire." }),
 });
 export function reviewPhotoType(bytes: Uint8Array): "image/jpeg" | "image/png" | "image/webp" | null {
   if (bytes.length < 12 || bytes.length > REVIEW_PHOTO_MAX_BYTES) return null;

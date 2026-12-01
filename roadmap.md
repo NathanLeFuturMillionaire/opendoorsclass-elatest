@@ -1,6 +1,7 @@
 # Speaking reliability
 ## OpenDoorsClass Partner Network
-- [ ] Avis partenaires : lien court, photo obligatoire, note sur 5, commentaire et recommandation, validation administrative et affichage public.
+- [x] Avis partenaires : lien court, photo obligatoire, note sur 5, commentaire et recommandation, validation administrative et affichage public. Formulaire et lien réel vérifiés sur ordinateur et mobile, 23 tests réussis.
+- [ ] Vérifier l’envoi et la publication du premier avis réel. Blocage : aucun témoignage ni portrait d’apprenant fourni, aucun avis fictif ajouté.
 - [x] Ajouter les formations à domicile et en entreprise à la saisie, aux fiches publiques et aux filtres.
 - [x] Phase 1 : architecture, formulaires partenaires, catégories, statuts, vérification manuelle, médias privés et journal administratif
 - [ ] Validation de la première fiche partenaire, logo, modification et archivage. Blocage confirmé : aucun partenaire réel disponible pour l’instant.
